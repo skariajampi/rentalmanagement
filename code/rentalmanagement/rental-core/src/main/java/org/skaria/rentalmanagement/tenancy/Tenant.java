@@ -1,3 +1,4 @@
+/*
 package org.skaria.rentalmanagement.tenancy;
 
 import jakarta.persistence.*;
@@ -8,6 +9,7 @@ import org.hibernate.annotations.UuidGenerator;
 import java.time.LocalDate;
 import java.util.UUID;
 
+*/
 /**
  * An individual tenant linked to a {@link Tenancy}.
  *
@@ -15,7 +17,8 @@ import java.util.UUID;
  * To record a tenant leaving, set {@code moveOutDate} via PUT rather than deleting the record.
  *
  * <p>Maps to table {@code tenant}.
- */
+ *//*
+
 @Entity
 @Table(name = "tenant")
 @Getter
@@ -58,9 +61,11 @@ public class Tenant  {
     @Column(name = "move_in_date")
     private LocalDate moveInDate;
 
-    /**
+    */
+/**
      * Null while the tenant is still active. Set via PUT to record departure; prefer over DELETE.
-     */
+     *//*
+
     @Column(name = "move_out_date")
     private LocalDate moveOutDate;
 
@@ -75,3 +80,4 @@ public class Tenant  {
     @Column(name = "notes", columnDefinition = "TEXT")
     private String notes;
 }
+*/

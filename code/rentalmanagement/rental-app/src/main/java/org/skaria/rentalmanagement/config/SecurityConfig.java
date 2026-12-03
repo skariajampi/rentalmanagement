@@ -1,6 +1,6 @@
 package org.skaria.rentalmanagement.config;
 
-import org.skaria.rentalmanagement.identity.RentalOidcUserService;
+import org.skaria.rentalmanagement.security.RentalOidcUserService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -26,6 +26,23 @@ import java.time.Clock;
 
 @Configuration(proxyBeanMethods = false)
 public class SecurityConfig {
+
+    private static final String AUTHENTICATION_IS_REQUIRED = """
+            {
+              "type": "about:blank",
+              "title": "Unauthorized",
+              "status": 401,
+              "detail": "Authentication is required."
+            }
+            """;
+    private static final String FORBIDDEN_STATUS_403_DETAIL_ACCESS_DENIED_OR_CSRF_TOKEN_MISSING_OR_INVALID = """
+            {
+              "type": "about:blank",
+              "title": "Forbidden",
+              "status": 403,
+              "detail": "Access denied or CSRF token missing or invalid."
+            }
+            """;
 
     @Bean
     Clock clock() {
@@ -111,14 +128,7 @@ public class SecurityConfig {
                                     response.setContentType(
                                             MediaType.APPLICATION_PROBLEM_JSON_VALUE
                                     );
-                                    response.getWriter().write("""
-                                            {
-                                              "type": "about:blank",
-                                              "title": "Unauthorized",
-                                              "status": 401,
-                                              "detail": "Authentication is required."
-                                            }
-                                            """);
+                                    response.getWriter().write(AUTHENTICATION_IS_REQUIRED);
                                 }
                         )
                         .accessDeniedHandler(
@@ -127,14 +137,7 @@ public class SecurityConfig {
                                     response.setContentType(
                                             MediaType.APPLICATION_PROBLEM_JSON_VALUE
                                     );
-                                    response.getWriter().write("""
-                                            {
-                                              "type": "about:blank",
-                                              "title": "Forbidden",
-                                              "status": 403,
-                                              "detail": "Access denied or CSRF token missing or invalid."
-                                            }
-                                            """);
+                                    response.getWriter().write(FORBIDDEN_STATUS_403_DETAIL_ACCESS_DENIED_OR_CSRF_TOKEN_MISSING_OR_INVALID);
                                 }
                         )
                 )
@@ -191,7 +194,7 @@ public class SecurityConfig {
                         .logoutUrl("/logout")
                         .invalidateHttpSession(true)
                         .clearAuthentication(true)
-                        .deleteCookies("JSESSIONID", "XSRF-TOKEN")
+                        .deleteCookies("RENTAL_SESSION", "XSRF-TOKEN")
                         .logoutSuccessHandler(
                                 new HttpStatusReturningLogoutSuccessHandler(
                                         HttpStatus.NO_CONTENT

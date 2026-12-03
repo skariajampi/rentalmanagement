@@ -1,4 +1,4 @@
-package org.skaria.rentalmanagement.identity;
+package org.skaria.rentalmanagement.identity.domain;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

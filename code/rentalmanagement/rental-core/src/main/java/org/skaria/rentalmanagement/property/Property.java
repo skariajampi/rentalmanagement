@@ -1,3 +1,4 @@
+/*
 package org.skaria.rentalmanagement.property;
 
 import jakarta.persistence.*;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+*/
 /**
  * Managed rental property.
  *
@@ -20,7 +22,8 @@ import java.util.UUID;
  * property still has non-ended tenancies (enforced in the service layer).
  *
  * <p>Maps to table {@code property}.
- */
+ *//*
+
 @Entity
 @Table(
     name = "property",
@@ -44,10 +47,12 @@ public class Property  {
     @EqualsAndHashCode.Include
     private UUID id;
 
-    /**
+    */
+/**
      * Immutable business key assigned at creation (e.g. {@code PROP-001}).
      * Uniqueness enforced by DB constraint; never mutated after CREATE.
-     */
+     *//*
+
     @NotBlank
     @Size(max = 50)
     @Column(name = "property_reference", nullable = false, length = 50, updatable = false)
@@ -91,18 +96,22 @@ public class Property  {
     @Column(name = "purchase_date")
     private LocalDate purchaseDate;
 
-    /**
+    */
+/**
      * Purchase price. Stored as {@code NUMERIC(12,2)} — never {@code FLOAT}.
      * Corresponds to the OpenAPI {@code Money} schema (decimal string mapped here to BigDecimal).
-     */
+     *//*
+
     @DecimalMin(value = "0.00")
     @Digits(integer = 10, fraction = 2)
     @Column(name = "purchase_price", precision = 12, scale = 2)
     private BigDecimal purchasePrice;
 
-    /**
+    */
+/**
      * Owner's share of this property in percent (0 < x ≤ 100). Defaults to 100.
-     */
+     *//*
+
     @NotNull
     @DecimalMin(value = "0.01", inclusive = true)
     @DecimalMax(value = "100.00", inclusive = true)
@@ -114,9 +123,11 @@ public class Property  {
     @Column(name = "notes", columnDefinition = "TEXT")
     private String notes;
 
-    /**
+    */
+/**
      * Soft-delete flag. {@code false} when deactivated via DELETE /properties/{id}.
-     */
+     *//*
+
     @Column(name = "active", nullable = false)
     @Builder.Default
     private boolean active = true;
@@ -130,3 +141,4 @@ public class Property  {
     @Builder.Default
     private List<Tenancy> tenancies = new ArrayList<>();
 }
+*/

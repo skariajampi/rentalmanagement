@@ -1,4 +1,4 @@
-package org.skaria.rentalmanagement.identity;
+package org.skaria.rentalmanagement.identity.domain;
 
 /**
  * Maps to the {@code user_role} PostgreSQL enum and Keycloak realm roles.

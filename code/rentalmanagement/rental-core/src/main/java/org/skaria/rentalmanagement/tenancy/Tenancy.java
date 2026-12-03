@@ -1,3 +1,4 @@
+/*
 package org.skaria.rentalmanagement.tenancy;
 
 import jakarta.persistence.*;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+*/
 /**
  * A tenancy agreement linked to a {@link Property}.
  *
@@ -27,7 +29,8 @@ import java.util.UUID;
  * <p>The service layer additionally rejects overlapping non-ended tenancies for the same property.
  *
  * <p>Maps to table {@code tenancy}.
- */
+ *//*
+
 @Entity
 @Table(name = "tenancy")
 @Getter
@@ -56,24 +59,30 @@ public class Tenancy  {
     @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
 
-    /**
+    */
+/**
      * Null until the tenancy ends. Must be set when transitioning to {@code ENDED}.
-     */
+     *//*
+
     @Column(name = "end_date")
     private LocalDate endDate;
 
-    /**
+    */
+/**
      * Monthly rent. {@code NUMERIC(12,2)} — never floating point.
-     */
+     *//*
+
     @NotNull
     @DecimalMin("0.00")
     @Digits(integer = 10, fraction = 2)
     @Column(name = "monthly_rent", nullable = false, precision = 12, scale = 2)
     private BigDecimal monthlyRent;
 
-    /**
+    */
+/**
      * Day of month the rent is due (1–31). Null if not specified.
-     */
+     *//*
+
     @Min(1) @Max(31)
     @Column(name = "payment_day")
     private Integer paymentDay;
@@ -83,7 +92,9 @@ public class Tenancy  {
     @Column(name = "deposit_amount", precision = 12, scale = 2)
     private BigDecimal depositAmount;
 
-    /** UK Tenancy Deposit Protection scheme name (e.g. DPS, TDS, mydeposits). */
+    */
+/** UK Tenancy Deposit Protection scheme name (e.g. DPS, TDS, mydeposits). *//*
+
     @Size(max = 150)
     @Column(name = "deposit_scheme", length = 150)
     private String depositScheme;
@@ -99,9 +110,11 @@ public class Tenancy  {
     @Builder.Default
     private TenancyStatus status = TenancyStatus.DRAFT;
 
-    /**
+    */
+/**
      * Phase 2 document module reference. Null until the document module is wired.
-     */
+     *//*
+
     @Column(name = "agreement_document_id")
     private UUID agreementDocumentId;
 
@@ -117,3 +130,4 @@ public class Tenancy  {
     @Builder.Default
     private List<Tenant> tenants = new ArrayList<>();
 }
+*/
