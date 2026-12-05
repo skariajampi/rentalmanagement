@@ -45,7 +45,7 @@ services:
     ports:
       - "127.0.0.1:8180:8080"
     volumes:
-      - ./infra/keycloak/rental-export.json:/opt/keycloak/data/import/rental-realm.json:ro
+      - ./keycloak-export/rental-realm.json:/opt/keycloak/data/import/rental-realm.json:ro
     depends_on:
       keycloak-db:
         condition: service_healthy

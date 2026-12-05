@@ -1,5 +1,6 @@
 package org.skaria.rentalmanagement.config;
 
+import lombok.extern.slf4j.Slf4j;
 import org.skaria.rentalmanagement.security.RentalOidcUserService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -25,6 +26,7 @@ import org.springframework.security.web.savedrequest.NullRequestCache;
 import java.time.Clock;
 
 @Configuration(proxyBeanMethods = false)
+@Slf4j
 public class SecurityConfig {
 
     private static final String AUTHENTICATION_IS_REQUIRED = """
@@ -129,6 +131,7 @@ public class SecurityConfig {
                                             MediaType.APPLICATION_PROBLEM_JSON_VALUE
                                     );
                                     response.getWriter().write(AUTHENTICATION_IS_REQUIRED);
+                                    log.error("Authentication is required:{}, {}", request.getRequestURI(), request.getQueryString(), exception);
                                 }
                         )
                         .accessDeniedHandler(
@@ -138,6 +141,7 @@ public class SecurityConfig {
                                             MediaType.APPLICATION_PROBLEM_JSON_VALUE
                                     );
                                     response.getWriter().write(FORBIDDEN_STATUS_403_DETAIL_ACCESS_DENIED_OR_CSRF_TOKEN_MISSING_OR_INVALID);
+                                    log.error("accessDeniedHandler:{}, {}", request.getRequestURI(), request.getQueryString(), exception);
                                 }
                         )
                 )
@@ -167,7 +171,7 @@ public class SecurityConfig {
                                     response.setContentType(
                                             MediaType.APPLICATION_PROBLEM_JSON_VALUE
                                     );
-
+                                    log.error("403 : 401 :{}, {}", request.getRequestURI(), request.getQueryString(), exception);
                                     response.getWriter().write(
                                             denied
                                                     ? """
