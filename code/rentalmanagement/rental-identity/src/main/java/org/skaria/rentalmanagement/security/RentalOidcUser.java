@@ -1,5 +1,6 @@
 package org.skaria.rentalmanagement.security;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.core.oidc.OidcIdToken;
 import org.springframework.security.oauth2.core.oidc.OidcUserInfo;
@@ -17,6 +18,7 @@ import java.util.UUID;
  * {@link java.io.Serializable} because it lives in the session, including
  * Spring Session JDBC if you add it later.</p>
  */
+@Slf4j
 public class RentalOidcUser extends DefaultOidcUser {
 
     @Serial
@@ -30,6 +32,8 @@ public class RentalOidcUser extends DefaultOidcUser {
                           OidcUserInfo userInfo) {
         // "sub" is the name attribute: stable, unlike preferred_username
         super(authorities, idToken, userInfo, "sub");
+        log.info("idToken....subject...{}.....claims...{}....audience ...{}...isssuer....{}", idToken.getSubject(), idToken.getClaims(), idToken.getAudience(), idToken.getIssuer());
+        log.info("userInfo....subject...{}.....claims...{}....username ...{}...", userInfo.getSubject(), userInfo.getClaims(), userInfo.getPreferredUsername());
         this.appUserId = appUserId;
     }
 

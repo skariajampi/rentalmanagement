@@ -11,6 +11,7 @@ import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl;
 import org.springframework.security.authorization.AuthorityAuthorizationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.oauth2.client.OAuth2LoginConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver;
@@ -68,7 +69,10 @@ public class SecurityConfig {
             @Value("${app.security.cookie-secure:true}")
             boolean cookieSecure
     ) throws Exception {
-
+        log.info("SecurityFilterChain........");
+        log.info("registrations........{}", registrations.findByRegistrationId("keycloak"));
+        log.info("RentalOidcUserService........{}", oidcUserService.toString());
+        log.info("RoleHierarchy........{}", roleHierarchy.toString());
         var authorizationRequests =
                 new DefaultOAuth2AuthorizationRequestResolver(
                         registrations,
@@ -146,14 +150,20 @@ public class SecurityConfig {
                         )
                 )
                 .oauth2Login(login -> login
-                        .authorizationEndpoint(endpoint -> endpoint
-                                .authorizationRequestResolver(
-                                        authorizationRequests
-                                )
+                        .authorizationEndpoint(endpoint -> {
+                            OAuth2LoginConfigurer<HttpSecurity>.AuthorizationEndpointConfig authorizationEndpointConfig = endpoint
+                                    .authorizationRequestResolver(
+                                            authorizationRequests
+                                    );
+                            log.info("oauth2Login endpoint........{}", authorizationEndpointConfig.toString());
+                                }
                         )
                         .authorizedClientRepository(authorizedClients)
-                        .userInfoEndpoint(info -> info
-                                .oidcUserService(oidcUserService)
+                        .userInfoEndpoint(info -> {
+                                    info
+                                            .oidcUserService(oidcUserService);
+                            log.info("userInfoEndpoint info........{}", info.toString());
+                                }
                         )
                         .defaultSuccessUrl("/api/me", true)
                         .failureHandler(

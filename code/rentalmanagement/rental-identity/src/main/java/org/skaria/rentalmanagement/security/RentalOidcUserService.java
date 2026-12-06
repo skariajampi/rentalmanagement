@@ -1,5 +1,6 @@
 package org.skaria.rentalmanagement.security;
 
+import lombok.extern.slf4j.Slf4j;
 import org.skaria.rentalmanagement.identity.service.ProvisionedUser;
 import org.skaria.rentalmanagement.identity.service.AppUserProvisioningService;
 import org.springframework.security.core.GrantedAuthority;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 
 @Service
+@Slf4j
 public class RentalOidcUserService implements OAuth2UserService<OidcUserRequest, OidcUser> {
 
     private static final Set<String> APPLICATION_ROLES =
@@ -34,7 +36,7 @@ public class RentalOidcUserService implements OAuth2UserService<OidcUserRequest,
     @Override
     public OidcUser loadUser(OidcUserRequest request) throws OAuth2AuthenticationException {
         OidcUser oidcUser = delegate.loadUser(request);
-
+        log.info("oidcUser........{}", oidcUser.getUserInfo(), oidcUser.getIdToken(), oidcUser.getClaims(), oidcUser.getAuthorities(), oidcUser.getFullName(), oidcUser.getPreferredUsername(), oidcUser.getEmail());
         Map<String, Object> claims = new HashMap<>(oidcUser.getClaims()); // ID token + userinfo merged
         Set<GrantedAuthority> authorities = roleMapper.map(claims);
         if (authorities.isEmpty()) {
