@@ -13,6 +13,7 @@ import org.springframework.security.authorization.AuthorityAuthorizationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.oauth2.client.OAuth2LoginConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.client.registration.ClientRegistration;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver;
 import org.springframework.security.oauth2.client.web.HttpSessionOAuth2AuthorizedClientRepository;
@@ -70,7 +71,8 @@ public class SecurityConfig {
             boolean cookieSecure
     ) throws Exception {
         log.info("SecurityFilterChain........");
-        log.info("registrations........{}", registrations.findByRegistrationId("keycloak"));
+        ClientRegistration.ProviderDetails keycloak = registrations.findByRegistrationId("keycloak").getProviderDetails();
+        log.info("registrations....AuthorizationUri....{}...tokenUri...{}....userEndpoint...{}", keycloak.getAuthorizationUri(), keycloak.getTokenUri(), keycloak.getUserInfoEndpoint().getUri());
         log.info("RentalOidcUserService........{}", oidcUserService.toString());
         log.info("RoleHierarchy........{}", roleHierarchy.toString());
         var authorizationRequests =
